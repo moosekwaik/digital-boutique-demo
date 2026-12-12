@@ -85,3 +85,5 @@ h3,.service-gallery span{line-height:1.18}
  .visit-rooms{display:flex;flex-direction:column;aspect-ratio:auto}
  .visit-rooms img{height:auto}
 }
+.visit-film .campaign{aspect-ratio:4/5;max-width:min(100%,560px,62vh);background:#41332e}
+@media(max-width:375px){.campaign-label{max-width:50%;text-align:left}}
