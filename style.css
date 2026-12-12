@@ -44,14 +44,14 @@ h3,.service-gallery span{line-height:1.18}
 .tile h3{font:normal 700 clamp(19px,1.6vw,24px)/1.15 var(--serif);letter-spacing:.005em}
 .tile .note{font-size:13px}
 .art{position:relative;aspect-ratio:1}
-.art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.art img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
 .tile .heart{color:#30261d;background:rgba(255,252,245,.9);border-radius:50%;transform:scale(.85);transform-origin:top right}
 .tile .heart.saved{color:#a84214}
 .story-detail-art{max-width:460px}
 .story-detail-art .art{aspect-ratio:1}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .art img{transition:transform .45s ease}
- .product-open:hover .art img{transform:scale(1.025)}
+ .product-open:hover .art img{transform:scale(.985)}
 }
 @media(max-width:760px){
  nav button span{font-size:10px;letter-spacing:.045em}
@@ -61,3 +61,8 @@ h3,.service-gallery span{line-height:1.18}
  .tile .heart{transform:none;top:0;right:0;background:radial-gradient(circle,#fffaf3 0 50%,transparent 53%)}
  .tile .heart svg{width:17px;height:17px}
 }
+
+/* Product covers retain their original proportions. */
+.tile .art,.detail .art,.story-detail-art .art{aspect-ratio:309/351}
+.art img{object-fit:contain}
+.detail .art,.story-detail-art .art{width:100%;max-width:360px;margin-inline:auto}
