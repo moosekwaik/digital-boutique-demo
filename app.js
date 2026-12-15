@@ -61,9 +61,120 @@ function pickSlot(i){if(appointmentDate&&!booked(i)){chosenSlot=i;notice='';rend
 function confirmAppointment(){if(!appointmentDate||appointmentDate<localToday()||chosenSlot<0||booked(chosenSlot))return;const i=chosenSlot;bookings.push({boutique:appointmentBoutique,date:appointmentDate,slot:i});chosenSlot=-1;notice='';render()}
 function appointmentPage(){return `<button class="back" onclick="go('Services')">← Customer services</button><div class="service-title"><span class="tag">A PERSONAL BOUTIQUE EXPERIENCE</span><h2>Request a boutique appointment</h2><p>Choose a boutique, date and a dedicated advisor for your visit.</p></div><div class="service-demo">Demonstration only · Fictional advisors and sample availability. No real reservations.</div><div class="panel"><h3>1. Plan your visit</h3><label for="boutique">Boutique</label><select id="boutique" onchange="setAppointment('boutique',this.value)">${['Madison Avenue, New York','Paris, Faubourg Saint-Honoré'].map(b=>`<option ${b===appointmentBoutique?'selected':''}>${b}</option>`).join('')}</select><label for="date">Preferred date</label><input id="date" type="date" min="${localToday()}" value="${escapeHTML(appointmentDate)}" onchange="setAppointment('date',this.value)"></div><div class="slot-heading"><h3>2. Choose an advisor and time</h3><p class="note">Boutique local time · 30-minute appointments</p><div class="slot-legend"><span>● Available</span><span>● Booked</span></div></div>${!appointmentDate?'<p class="note">Select a date to enable available appointment times.</p>':''}<div class="slot-grid">${advisors.map(([time,name],i)=>`<button class="slot ${booked(i)?'taken':chosenSlot===i?'chosen':''}" ${booked(i)||!appointmentDate||appointmentDate<localToday()?'disabled':''} aria-pressed="${chosenSlot===i}" onclick="pickSlot(${i})"><span class="slot-status">${booked(i)?'Booked':chosenSlot===i?'Selected':'Available'}</span><strong>${time}</strong><span>${name}</span><small>Boutique advisor</small></button>`).join('')}</div><button class="primary" onclick="confirmAppointment()" ${chosenSlot<0?'disabled':''}>Confirm demo appointment</button>${bookings.length?`<div class="panel booking-confirm"><span class="tag">YOUR DEMO RESERVATIONS</span><h3>Appointment confirmed in this demo</h3>${bookings.map(b=>`<p><strong>${escapeHTML(b.boutique)}</strong><br>${escapeHTML(b.date)} · ${advisors[b.slot][0]} · ${advisors[b.slot][1]}</p>`).join('')}<p class="note">No booking or notification was sent to Hermès.</p></div>`:''}`}
 function carePage(){return `<button class="back" onclick="go('Services')">← Customer services</button><div class="service-title"><span class="tag">SAVOIR-FAIRE AT YOUR SERVICE</span><h2>Care &amp; repair</h2><p>Give treasured objects the attention they deserve. Explore care options and speak with a specialist.</p></div><div class="panel"><h3>How may we assist?</h3><label for="care-category">Object category</label><select id="care-category" onchange="careCategory=this.value">${['Leather','Silk','Porcelain','Watches','Jewelry','Other'].map(x=>`<option ${careCategory===x?'selected':''}>${x}</option>`).join('')}</select><div class="service-person"><div class="person-avatar">CL</div><div><strong>Charlotte Leclerc</strong><p>Care &amp; repair specialist · Fictional advisor</p><span class="slot-status">Available in demo</span></div></div><button class="primary" onclick="startChat()">Request specialist assistance</button><p class="note">Simulated conversation only. Please do not share personal details, order numbers or photographs.</p></div>`}
-function startChat(){conversation=[{who:'advisor',text:'Bonjour, I’m Charlotte, your fictional care specialist. I see you selected '+careCategory.toLowerCase()+'. How may I assist with your object today?'}];go('Specialist')}
-function chatPage(){if(!conversation.length)conversation=[{who:'advisor',text:'Bonjour, I’m Charlotte, your fictional care specialist. How may I assist you today?'}];return `<button class="back" onclick="go('Care')">← Care &amp; repair</button><div class="service-title"><span class="tag">PERSONAL ASSISTANCE</span><h2>Specialist consultation</h2></div><div class="chat"><div class="chat-header"><div class="person-avatar">CL</div><div><strong>Charlotte Leclerc</strong><div class="note">Care &amp; repair · Simulated advisor</div></div><span class="slot-status">Demo online</span></div><div class="service-demo">Automated sample replies, not a real Hermès employee. Do not enter private information.</div><div id="chat-log" class="chat-log" role="log" aria-live="polite">${conversation.map(m=>`<div class="bubble ${m.who==='customer'?'customer':'advisor'}"><small>${m.who==='customer'?'You':'Charlotte · Demo'}</small><div>${escapeHTML(m.text)}</div></div>`).join('')}</div><div class="quick-replies">${['My item is damaged','How does repair work?','Can I visit a boutique?'].map(t=>`<button onclick="sendChat('${t}')">${t}</button>`).join('')}</div><form class="chat-form" onsubmit="event.preventDefault();sendChat(document.getElementById('chat-input').value)"><label class="visually-hidden" for="chat-input">Message</label><input id="chat-input" maxlength="400" placeholder="Type a demo message…" required autocomplete="off"><button type="submit">Send</button></form></div><button class="line" onclick="go('Appointment')">Arrange a boutique visit →</button>`}
-function sendChat(text){text=String(text).trim().slice(0,400);if(!text)return;conversation.push({who:'customer',text});let t=text.toLowerCase(),reply;if(/visit|appointment|boutique|store/.test(t))reply='Of course. You can choose a boutique, advisor and available time using the appointment scheduler below. A specialist could then assess your object in person.';else if(/cost|price|how much|time|long/.test(t))reply='A specialist would first need to assess the object before providing a repair estimate or timeframe. This demo cannot quote a real price or turnaround.';else if(/damage|scratch|stain|broken|tear|zip|repair/.test(t))reply='Thank you for explaining. The appropriate care depends on the material and condition. I would suggest arranging an assessment rather than attempting a repair yourself. Would you like to schedule a boutique visit?';else reply='Thank you for sharing. Could you describe the concern with your object, or choose one of the suggested questions? For specific care advice, a real specialist would need to examine the item.';conversation.push({who:'advisor',text:reply});render();const log=$('chat-log');if(log)log.scrollTop=log.scrollHeight}
+function startChat(){consultation=newConsultation();conversation=[{who:'advisor',text:'Bonjour, I’m Charlotte, your fictional care specialist. I see you selected '+careCategory.toLowerCase()+'. How may I assist with your object today?'}];go('Specialist')}
+function chatPage(){if(!conversation.length){consultation=newConsultation();conversation=[{who:'advisor',text:'Bonjour, I’m Charlotte, your fictional care specialist. How may I assist you today?'}];}return `<button class="back" onclick="go('Care')">← Care &amp; repair</button><div class="service-title"><span class="tag">PERSONAL ASSISTANCE</span><h2>Specialist consultation</h2></div><div class="chat"><div class="chat-header"><div class="person-avatar">CL</div><div><strong>Charlotte Leclerc</strong><div class="note">Care &amp; repair · Simulated advisor</div></div><span class="slot-status">Demo online</span></div><div class="service-demo">Automated sample replies, not a real Hermès employee. Do not enter private information.</div><div id="chat-log" class="chat-log" role="log" aria-live="polite">${chatMessages()}</div><div class="quick-replies">${['My item is damaged','How does repair work?','Can I visit a boutique?'].map(t=>`<button onclick="sendChat('${t}')">${t}</button>`).join('')}</div><form class="chat-form" onsubmit="event.preventDefault();sendChat(document.getElementById('chat-input').value)"><label class="visually-hidden" for="chat-input">Message</label><input id="chat-input" maxlength="400" placeholder="Type a demo message…" required autocomplete="off"><button type="submit">Send</button></form></div><button class="line" onclick="go('Appointment')">Arrange a boutique visit →</button>`}
+function chatMessages(){return `${conversation.map(m=>`<div class="bubble ${m.who==='customer'?'customer':'advisor'}"><small>${m.who==='customer'?'You':'Charlotte · Demo'}</small><div>${escapeHTML(m.text)}</div></div>`).join('')}${consultation.pending?'<div class="bubble advisor"><small>Charlotte · Demo</small>Charlotte is typing…</div>':''}`}
+// The simulation lives only for the current consultation.
+function newConsultation(){
+ return {item:'',issue:'',next:'',counts:{},pending:0}
+}
+let consultation=newConsultation();
+function specialistReply(message,s=consultation){
+ const t=message.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9éè]+/g,' ').trim();
+ const pick=(key,...options)=>{
+   const i=s.counts[key]||0;s.counts[key]=i+1;return options[i%options.length]
+ };
+ const previous=s.next;
+ s.next='';
+ const ask=(next,line)=>{s.next=next;return line};
+ const things=[
+  [/\b(watch|timepiece)\b/,'watch'],[/\b(scarf|carré|shawl|twilly)\b/,'scarf'],
+  [/\b(bag|handbag|purse|birkin|kelly|tote|satchel)\b/,'bag'],
+  [/\b(wallet|card holder|cardholder)\b/,'wallet'],[/\b(belt|strap)\b/,'belt'],
+  [/\b(cup|teacup|plate|saucer|vase|porcelain)\b/,'porcelain piece'],
+  [/\b(bracelet|necklace|ring|earring|jewelry|jewellery)\b/,'jewelry'],
+  [/\b(shoes?|sandals?|boots?)\b/,'footwear'],[/\bsilk\b/,'silk piece'],[/\bleather\b/,'leather piece']
+ ];
+ const found=things.find(([r])=>r.test(t))?.[1];
+ if(found && !(s.item && /^(belt|leather piece|silk piece)$/.test(found) && !/\bbelt\b/.test(t))){
+   if(s.item!==found)s.issue='';
+   s.item=found;
+ }
+ const item=s.item||({Leather:'leather piece',Silk:'silk piece',Porcelain:'porcelain piece',Watches:'watch',Jewelry:'jewelry'}[careCategory]||'item');
+ const hello=/\b(hi+|hey+|hello+|bonjour|good morning|good afternoon|good evening|hiya)\b/.test(t);
+ const how=/\b(how (are|r) (you|u)|how are things|hows it going|how do you do|how is your day|hows your day)\b/.test(t);
+ const yes=/^(yes|yeah|yep|sure|please|ok|okay|absolutely|i would|lets do it|that would be great)\b/.test(t);
+ const no=/^(no|nope|not now|not yet|no thanks|maybe later)\b/.test(t);
+ const issues=[
+  [/\b(scratch\w*|scuff\w*|scrape\w*)\b/,'scratch','Where is the mark, and does it look like a surface scuff or a deeper cut?'],
+  [/\b(wet|rain|water|soaked|spill\w*)\b/,'moisture','Is it still damp, or are you seeing a mark after it dried?'],
+  [/\b(stain\w*|spot|ink|dirty|marks?|discolor\w*)\b/,'mark','Do you know what left the mark and when it happened?'],
+  [/\b(zip|zipper|zips)\b/,'zipper','Does the slider stick, or do the teeth separate after you close it?'],
+  [/\b(stitch\w*|thread\w*|seam\w*)\b/,'stitching','Is it just a loose thread, or has the seam started to open?'],
+  [/\b(handle\w*|straps?)\b/,'handle or strap','Is the wear on the strap itself or where it attaches?'],
+  [/\b(lock|clasp|buckle|hardware)\b/,'hardware','Does it still fasten securely, or is the problem with the finish?'],
+  [/\b(crack\w*|chip\w*)\b/,'crack or chip','Where is the damage? If a piece has come loose, keep it for the assessment.'],
+  [/\b(tear|torn|rip|ripped|hole|snag\w*|fray\w*)\b/,'tear','Is the damage along an edge or in the middle of the material?'],
+  [/\b(battery|stopped|ticking|losing time)\b/,'movement','Has it stopped completely or does it still run intermittently?'],
+  [/\b(damaged?|broke|broken|worn|peeling|faded)\b/,'damage','What do you notice most: a change in appearance or a part that no longer works?']
+ ];
+ const issue=issues.find(([r])=>r.test(t));
+ if(issue)s.issue=issue[1];
+ const focus=s.issue?'the '+s.issue+' on your '+item:'your '+item;
+ const book=()=>pick('book','Tap “Arrange a boutique visit” below. Choose a boutique and date, then select an available advisor and time. The booking is simulated.','You can preview a visit using “Arrange a boutique visit” below. Booked times are grayed out. No real reservation will be made.','The appointment planner below shows sample openings by advisor. Select a time to see a demo confirmation.');
+ const offer=()=>'Would you like to see how to arrange a boutique visit?';
+ function answer(){
+   if(/\b(real person|human|bot|robot|who are you|your name|real advisor|real specialist|real employee|are you real|ai)\b/.test(t))return 'I’m Charlotte, a simulated care advisor. I can walk you through a sample consultation, but I can’t connect you to a live employee.';
+   if(/\b(how much|price|pricing|cost\w*|estimate|quote|expensive|charge|free|fee)\b/.test(t)){
+     const line=pick('cost','The cost depends on the work and parts needed. A specialist would need to examine '+focus+' before quoting a price.','I can’t give a reliable figure from a description alone. You could ask for an itemized estimate for your '+item+' before deciding.','For your '+item+', I’d ask which repairs are essential and which are optional. This demo can’t issue a quote.');
+     return line+(/how long|time frame|turnaround/.test(t)?' The same assessment would help establish a timeframe.':'');
+   }
+   if(/\b(how long|how soon|timeframe|time frame|turnaround|wait time|how many (days|weeks)|when will|duration|urgent|rush)\b/.test(t))return pick('timing','Timing depends on the assessment and whether parts are needed for your '+item+'. If you have a particular date in mind, mention it at your visit.','I can’t promise a completion date here. Ask the advisor when to expect the assessment and how long the work itself might take.','For your '+item+', I’d ask about parts availability first. That can affect the repair timeline.');
+   if(/\b(receipt|proof of purchase|bring|documents)\b/.test(t))return 'Bring your '+item+' and any detached parts. If you have a receipt, keep it handy and check with the boutique about documentation. No need to share it here.';
+   if(/\b(warranty|guarantee|covered)\b/.test(t))return 'I can’t verify coverage in this demo. A boutique advisor could review the condition and any purchase documentation with you.';
+   if(/\b(status|tracking|track|update on)\b/.test(t))return 'I can’t look up a real repair here. Please contact the boutique handling it directly and keep your reference number out of this chat.';
+   if(/\b(send in|mail|ship|shipping|courier)\b/.test(t))return 'Before sending your '+item+', contact the boutique to confirm whether it accepts shipments and how to arrange one.';
+   if(/\b(photo|picture|upload|image)\b/.test(t))return 'This demo only accepts text. You can describe what you see without sending a picture or personal details.';
+   if(/\b(appointment|schedule|book|visit|boutique|available times|come in|in person)\b/.test(t)||yes&&previous==='visit')return book();
+   if(/\b(how (does|do|would|can|is).*?(repair|fix)|repair process|steps|what happens|next step|how does it work|how it works)\b/.test(t)||yes&&previous==='steps')
+    return pick('process','First, an advisor would look at '+focus+'. You could then discuss what can be repaired, the estimate and timing before deciding whether to proceed. '+offer(),'For your '+item+', the first step is an in-person assessment. Ask what the work would change and what signs of wear might remain.','Think of the assessment as a chance to compare options. You can ask about the proposed work, price and timing before making a decision.');
+   if(issue && s.issue==='damage' && !s.counts['initial:'+item]){
+     s.counts['initial:'+item]=1;
+     const question=({'watch':'Is it keeping time, or is the damage on the case or strap?','scarf':'Do you see a stain, a snag or a problem with the rolled edge?','silk piece':'Is there a mark on the fabric or a pulled thread?','porcelain piece':'Is there a chip on the edge or a crack in the body?','jewelry':'Is the clasp loose, or have you noticed a change in the finish?','bag':'Is the damage on the leather, the handles or the hardware?','leather piece':'Is it a surface mark, loose stitching or a problem with the hardware?'})[item];
+     if(question)return ask('detail','I’m sorry to hear that. '+question);
+   }
+   if(issue) return ask('detail',pick('damage:'+s.issue,'I’m sorry to hear about your '+item+'. '+issue[2],'For '+focus+', it would help to know when you first noticed it. Has it changed since then?','A closer look at '+focus+' would help clarify the options. '+offer()));
+   if(/\b(store|storage|storing)\b/.test(t)&&!/\b(the|a|your|nearest) store\b/.test(t))return 'Are you putting your '+item+' away for a season or just between uses? The material and how long it will be stored both matter.';
+   if(/\bstore\b/.test(t))return book();
+   if(/\b(clean\w*|wash\w*|care|maintain|polish|conditioner)\b/.test(t))return pick('care','For your '+item+', I’d check the care instructions before using any products. Is this routine care or is there a particular mark?','The finish matters when caring for your '+item+'. Do you know the material, or would you prefer to have it identified in person?');
+   if(/\b(repair\w*|fix\w*|restore|restoration)\b/.test(t))return s.issue?'A specialist would need to inspect '+focus+' to tell whether a repair is possible. '+offer():ask('detail','What would you like repaired on your '+item+'? A short description is enough.');
+   if(no&&previous==='visit')return 'Of course. We can stay here. Is there anything else you’d like to know about your '+item+'?';
+   if(/\b(bye|goodbye|au revoir|thats all|have a nice day)\b/.test(t))return 'Thank you for stopping by. Have a lovely day!';
+   if(/^(im |i am |doing |pretty )?(great|fine|good|well|wonderful|alright|not bad) (thanks|thank you)/.test(t))return 'I’m happy to hear that! How can I help today?';
+   if(!how && /\b(thank\w*|merci|appreciate it)\b/.test(t)){s.next=previous;return pick('thanks','You’re very welcome!','My pleasure. Is there anything else I can help with?','I’m glad I could help.');}
+   if(how||hello){s.next=previous;return how?pick('how','I’m very well, thank you for asking! How are you today?','Doing well, thank you! What can I help you with today?','Very well, thanks. I hope your day is going well too.'):pick('hello','Hello! What can I help you with today?','Bonjour! How are you today?','Hi there! Is there something you’d like to ask about your '+item+'?');}
+   if(/^(im |i am |doing |pretty )?(great|fine|good|well|wonderful|alright|not bad)\b/.test(t))return 'Glad to hear it! What brings you to Care & Repair today?';
+   if(previous==='detail'&&s.issue)return ask('steps','That helps. I’d point out '+focus+' during an assessment so the advisor can see exactly what you mean. Would you like me to explain the repair process?');
+   if(found)return ask('detail','Of course. What have you noticed about your '+item+'?');
+   if(yes||no)return 'All right. What else would you like to know about your '+item+'?';
+   return pick('other','I’m not sure I understood. Are you asking about everyday care or a repair?','Could you put that another way? You can describe what changed on your '+item+' in a few words.','I can help with care, repair estimates or planning a visit. Which would be most useful?');
+ }
+ const reply=answer();
+ if(reply.endsWith(offer()))s.next='visit';
+ return (hello&&!how&&!/^(Hello|Hi there|Bonjour)/.test(reply)?'Hello! ':'')+reply;
+}
+function sendChat(text){
+ text=String(text).trim().slice(0,400);
+ if(!text||consultation.pending)return;
+ const state=consultation,thread=conversation,reply=specialistReply(text);
+ const input=$('chat-input');
+ input.value='';
+ thread.push({who:'customer',text});
+ state.pending=1;
+ function refresh(){
+  if(page!=='Specialist'||state!==consultation||thread!==conversation)return;
+  const log=$('chat-log');
+  log.innerHTML=chatMessages();
+  log.scrollTop=log.scrollHeight;
+  document.querySelectorAll('.quick-replies button,.chat-form button').forEach(b=>b.disabled=!!state.pending);
+ }
+ refresh();
+ setTimeout(()=>{
+  state.pending=0;
+  thread.push({who:'advisor',text:reply});
+  refresh();
+ },Math.min(1550,550+reply.length*5));
+}
 function render(){let c='';if(page==='Home')c=`<div class="visit">
 <div class="visit-entry">
 <img src="./assets/visit-0.webp" alt="The illuminated Hermès storefront with orange window displays" width="582" height="343">
