@@ -87,3 +87,73 @@ h3,.service-gallery span{line-height:1.18}
 }
 .visit-film .campaign{aspect-ratio:4/5;max-width:min(100%,560px,62vh);background:#41332e}
 @media(max-width:375px){.campaign-label{max-width:50%;text-align:left}}
+
+/* Digital Boutique — Maison Madison */
+#nav{gap:clamp(0px,1.5vw,24px)}
+#nav button{min-width:0}
+#nav button span{white-space:normal}
+@media(max-width:740px){
+ #nav{gap:0;padding-inline:2px}
+ #nav button{justify-content:flex-start;padding:4px 0 0}
+ #nav button span{font-size:clamp(8px,2.38vw,10px);letter-spacing:.015em;line-height:1.14}
+ #nav button:nth-child(4) span{max-width:6em}
+}
+.maison{max-width:1110px;margin:auto}
+.maison [hidden]{display:none!important}
+.m-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.m-title span{display:block;color:var(--orange);font:500 11px/1.5 var(--sans);letter-spacing:.16em}
+.m-title h1{margin:3px 0 0;text-align:left;font:italic 400 clamp(32px,5vw,56px)/1.05 var(--serif)}
+.m-title button{padding:6px 13px;font:15px var(--sans);border-color:var(--line);background:var(--paper);color:var(--ink)}
+.m-title button:hover{border-color:var(--orange)}
+#m-stage{height:clamp(355px,57svh,670px);position:relative;isolation:isolate;background:#33271e;overflow:hidden}
+#m-view,#m-view img,#m-view canvas{display:block;width:100%;height:100%;position:absolute;inset:0;max-width:none}
+#m-view{background-repeat:repeat-x;user-select:none;-webkit-user-select:none}
+#m-view.look{touch-action:none;cursor:grab}
+#m-view.look:active{cursor:grabbing}
+#m-photo{object-fit:contain;object-position:center}
+#m-stage:has([data-tour=enter]:not([hidden])){background:#35271f url('./assets/madison-0.webp') center/cover}
+#m-stage:has([data-tour=enter]:not([hidden])) #m-view{backdrop-filter:blur(26px) brightness(.7);-webkit-backdrop-filter:blur(26px) brightness(.7)}
+#m-stage button,.m-label,#m-tools{background:rgba(33,23,16,.78);color:#fff;border:0;display:flex;align-items:center;justify-content:center;position:absolute;min-width:44px;height:44px;padding:0;border-radius:50%;font:26px/1 var(--sans)}
+#m-stage button:hover{background:#984315}
+#m-stage .m-label{top:14px;left:14px;font-size:14px;letter-spacing:.02em;border-radius:24px;padding:0 15px;pointer-events:none}
+#m-stage [data-tour=expand]{right:14px;top:14px}
+#m-stage [data-tour=prev],#m-stage [data-tour=next]{top:50%;transform:translateY(-50%);font:34px/1 Georgia}
+#m-stage [data-tour=prev]{left:12px}
+#m-stage [data-tour=next]{right:12px}
+#m-stage [data-tour=enter],#m-tools{bottom:18px;left:50%;transform:translateX(-50%);border-radius:28px}
+#m-stage [data-tour=enter]{height:49px;padding:0 21px;gap:18px;font-size:16px;white-space:nowrap;background:var(--paper);color:var(--ink);box-shadow:0 4px 18px #2d150e44}
+#m-stage [data-tour=enter] span{color:var(--orange);font-size:22px}
+#m-stage [data-tour=enter]:hover{background:#ffe7cd}
+#m-tools button{position:static;background:none}
+#m-tools [data-tour=reset]{font-size:14px;width:64px}
+#m-tip,.m-info{font:14px/1.45 var(--sans);color:var(--muted);text-align:center;margin:14px auto 20px}
+.m-stops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,2vw,23px);max-width:850px;margin:auto}
+.m-stops button{padding:0;border:none;align-self:start;font:17px/1.4 var(--sans)}
+.m-stops button:hover,.m-stops button[aria-pressed=true]{color:var(--orange);background:transparent}
+.m-stops img{width:100%;height:clamp(55px,10vw,105px);display:block;object-fit:cover;margin-bottom:8px}
+.m-stops button[aria-pressed=true] img{outline:2px solid var(--orange);outline-offset:2px}
+.m-info{margin:25px auto 0;max-width:600px;font-size:13px}
+body.maison-open{overflow:hidden}
+.maison.immersive{position:fixed;inset:0;z-index:200;max-width:none;background:#20150e}
+.immersive #m-stage{height:100%;height:100dvh}
+.immersive :is(.m-title,.m-stops,.m-info,#m-tip){display:none}
+.immersive #m-stage :is(.m-label,[data-tour=expand]){top:calc(14px + env(safe-area-inset-top))}
+.immersive #m-stage :is(#m-tools,[data-tour=enter]){bottom:calc(16px + env(safe-area-inset-bottom))}
+.immersive #m-stage [data-tour=prev]{left:calc(12px + env(safe-area-inset-left))}
+.immersive #m-stage [data-tour=next]{right:calc(12px + env(safe-area-inset-right))}
+@media(max-width:600px){
+ #content:has(.maison){padding:16px 12px}
+ .m-title{margin-bottom:12px}
+ .m-title span{font-size:9px;letter-spacing:.11em}
+ .m-title button{font-size:13px;padding:6px 8px}
+ .m-title h1{font-size:clamp(26px,7.6vw,36px)}
+ .m-stops button{font-size:13px;line-height:1.2}
+ .maison:not(.immersive) #m-stage{height:clamp(290px,47svh,480px)}
+ .maison:not(.immersive) #m-stage:has([data-tour=enter]:not([hidden])){height:auto;aspect-ratio:1.16}
+ #m-stage .m-label{font-size:12px;left:9px;padding:0 11px}
+ #m-tip{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #m-view canvas:not([hidden]){animation:roomReveal .4s ease-out}
+ @keyframes roomReveal{from{opacity:.35;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+}

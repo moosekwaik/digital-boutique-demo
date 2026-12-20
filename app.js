@@ -21,13 +21,13 @@ const items=[
  ['Botanical plate','Home','Blue leaves around a white porcelain plate'],
  ['Striped wool throw','Home','Oatmeal wool throw with brown stripes and fringed edges']
 ];
-const paths={Home:'<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3Z"/>',Explore:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',Stories:'<path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1Zm0 0v15"/>',Services:'<path d="M4 12a8 8 0 0 1 16 0v5h-3v-6h3M4 11h3v6H4v-6Zm13 6c0 3-2 4-5 4h-2"/>',Account:'<circle cx="12" cy="7" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>'};
+const paths={Home:'<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3Z"/>',Explore:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',Stories:'<path d="M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-3-1-7-2-10 1Zm0 0v15"/>','Digital Boutique':'<path d="M3 10v11h18V10M2 8l2-5h16l2 5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM9 21v-7h6v7"/>',Services:'<path d="M4 12a8 8 0 0 1 16 0v5h-3v-6h3M4 11h3v6H4v-6Zm13 6c0 3-2 4-5 4h-2"/>',Account:'<circle cx="12" cy="7" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>'};
 function icon(name){return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</svg>`}
 const heart='<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M12 20S3 14.8 3 8.5C3 3.5 9 2 12 7c3-5 9-3.5 9 1.5C21 14.8 12 20 12 20Z"/></svg>';
 const heroArt=`<svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original illustration of a patterned silk scarf in warm earth tones"><defs><pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 1h9M1 0v9" stroke="#fff" opacity=".08" stroke-width=".5"/></pattern><linearGradient id="back" x2="1" y2="1"><stop stop-color="#d7b498"/><stop offset="1" stop-color="#a77958"/></linearGradient><linearGradient id="silk" x2="1" y2="1"><stop stop-color="#9f3d21"/><stop offset=".5" stop-color="#d77f47"/><stop offset="1" stop-color="#7e321e"/></linearGradient></defs><rect width="900" height="430" fill="url(#back)"/><path d="M0 345Q420 295 900 340V430H0Z" fill="#865e45" opacity=".25"/><path d="M0 0H900V430H0Z" fill="url(#grain)"/><g opacity=".76" transform="translate(116 242) rotate(-22)"><rect x="-78" y="-111" width="156" height="222" rx="4" fill="#704a35"/><rect x="-74" y="-109" width="148" height="211" rx="4" fill="#b56b3e" stroke="#f4d5a0" stroke-dasharray="2 3"/><path d="M-74-15H74" stroke="#77432b" stroke-width="3"/></g><g opacity=".8" transform="translate(782 213) rotate(14)"><ellipse rx="96" ry="129" fill="#e7d9b9" stroke="#9e6a3c" stroke-width="5"/><ellipse rx="77" ry="110" fill="none" stroke="#b48e56" stroke-width="2"/><ellipse rx="64" ry="94" fill="none" stroke="#b48e56" stroke-dasharray="3 5"/></g><g transform="translate(450 215) rotate(-13) scale(1.12)"><rect x="-150" y="-150" width="300" height="300" rx="2" fill="#65472e" opacity=".25" transform="translate(9 12)"/><rect x="-150" y="-150" width="300" height="300" fill="url(#silk)"/><rect x="-140" y="-140" width="280" height="280" fill="none" stroke="#f4d49d" stroke-width="3"/><rect x="-126" y="-126" width="252" height="252" fill="#e8c69a" stroke="#492e24" stroke-width="3"/><rect x="-116" y="-116" width="232" height="232" fill="#9b492e" stroke="#f4d49d" stroke-width="2"/><path d="M0-105 105 0 0 105-105 0Z" fill="#e4b87b" stroke="#f3dbad" stroke-width="4"/><circle r="73" fill="#713f30" stroke="#f4d49d" stroke-width="2"/><circle r="56" fill="none" stroke="#e4b87b" stroke-width="12" stroke-dasharray="4 5"/><circle r="37" fill="#d08a4c" stroke="#f3dbad" stroke-width="3"/><path d="M0-32 8-8 32 0 8 8 0 32-8 8-32 0-8-8Z" fill="#f0d6a4"/>${[0,90,180,270].map(a=>`<g transform="rotate(${a})"><path d="M-108-108Q-70-112-43-87Q-79-57-108-43Z" fill="none" stroke="#e9bf82" stroke-width="3"/><circle cx="-87" cy="-87" r="12" fill="none" stroke="#f4d49d" stroke-width="2"/><path d="M-140-140 140-140" stroke="#f4d49d" stroke-width="7" stroke-dasharray="3 9"/></g>`).join('')}<rect x="-150" y="-150" width="300" height="300" fill="url(#grain)"/></g></svg>`;
 let page='Home',saved=new Set(),filter='',notice='',order='Delivered',category='All',selected=0,bag=new Map();const prices=[660,520,155,210,260,220,590,175,430,880,1150,3450,135,160,195,150,290,780,240,1650];const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});const $=id=>document.getElementById(id);const demoPassword='DemoOnly2026!';
 let profiles=new Map([['guest@example.com',{first:'Camille',last:'Demo',email:'guest@example.com'}]]),session=null,accountDestination='Account';
-const routeNames={Home:'home',Explore:'explore',Stories:'stories',Articles:'articles',SilkStory:'silk-story',CraftStory:'craft-story',CareStory:'care-story',Services:'services',Account:'account',Login:'login',Signup:'sign-up',Wishlist:'wishlist',Orders:'orders',Preferences:'preferences',Appointment:'appointment',Care:'care',Specialist:'specialist-chat',Bag:'bag',Product:'product',Recovery:'forgot-password'};
+const routeNames={Home:'home',Explore:'explore',Stories:'stories','Digital Boutique':'digital-boutique',Articles:'articles',SilkStory:'silk-story',CraftStory:'craft-story',CareStory:'care-story',Services:'services',Account:'account',Login:'login',Signup:'sign-up',Wishlist:'wishlist',Orders:'orders',Preferences:'preferences',Appointment:'appointment',Care:'care',Specialist:'specialist-chat',Bag:'bag',Product:'product',Recovery:'forgot-password'};
 const protectedPages=['Account','Wishlist','Orders','Preferences'];
 function resolvePage(p){if(protectedPages.includes(p)&&!session){accountDestination=p;return 'Login'}return p}
 function go(p){page=resolvePage(p);notice='';const hash='#'+routeNames[page];if(location.hash!==hash)history.pushState(null,'',hash);render();window.scrollTo(0,0)}
@@ -40,7 +40,7 @@ function demoFill(){if(page==='Signup'){$('first-name').value='Alex';$('last-nam
 function authSubmit(event,register){event.preventDefault();const email=$('auth-email').value.trim().toLowerCase(),password=$('auth-password').value;if(!/^[a-z0-9._%+-]+@example\.com$/i.test(email))return authError('For this demonstration, use a fictional email ending in @example.com.');if(password!==demoPassword)return authError('Use the demonstration password shown below. Real passwords are not accepted.');if(register){const first=$('first-name').value.trim(),last=$('last-name').value.trim();if(!first||!last)return authError('Enter a fictional first and last name.');if($('auth-confirm').value!==password)return authError('The demonstration passwords do not match.');if(profiles.has(email))return authError('This demo profile already exists. Please sign in instead.');profiles.set(email,{first,last,email})}else if(!profiles.has(email))return authError('No demo account found. Create one first, or use the sample account.');session=profiles.get(email);const target=accountDestination;accountDestination='Account';go(target);msg(register?'Your demonstration account has been created.':'You are signed in to the demonstration account.')}
 function signOut(){session=null;accountDestination='Account';go('Login');msg('You have signed out of the demo.')}
 function authPage(register){return `<div class="auth-heading"><span class="tag">YOUR PERSONAL SPACE</span><h2>${register?'Create your account':'Welcome to My Hermès'}</h2><p>${register?'Begin a more personal digital boutique experience.':'Discover a more personal way to experience the Maison.'}</p></div><div class="auth-demo-note"><strong>Internship demo · Not a real sign-in</strong><span>Use fictional details only. No real credentials or personal information. Nothing is sent or saved to a server.</span></div><div class="auth-layout"><div class="auth-main"><h3>${register?'Your information':'Sign in'}</h3><form onsubmit="authSubmit(event,${register})" autocomplete="off"><div id="auth-error" class="auth-error" role="alert" tabindex="-1" hidden></div>${register?`<div class="name-row"><div><label for="first-name">First name</label><input id="first-name" placeholder="Alex" maxlength="40" required autocomplete="off"></div><div><label for="last-name">Last name</label><input id="last-name" placeholder="Demo" maxlength="40" required autocomplete="off"></div></div>`:''}<label for="auth-email">Email address</label><input id="auth-email" type="email" inputmode="email" placeholder="name@example.com" required maxlength="100" autocomplete="off"><label for="auth-password">Demo password</label><div class="password-field"><input id="auth-password" type="password" required autocomplete="off" placeholder="Demo password" aria-describedby="demo-hint"><button type="button" id="password-toggle" onclick="togglePassword()" aria-pressed="false">Show</button></div>${register?`<label for="auth-confirm">Confirm demo password</label><input id="auth-confirm" type="password" required autocomplete="off">`:''}<button class="primary auth-primary" type="submit">${register?'Create my demo account':'Sign in'}</button><div class="demo-hint" id="demo-hint"><span>Sample password: <code>${demoPassword}</code></span><button type="button" class="text-link" onclick="demoFill()">Fill demo details</button></div></form>${register?'':`<button class="text-link auth-forgot" onclick="go('Recovery')">Forgot your password?</button>`}</div><aside class="auth-aside"><div class="auth-mark" aria-hidden="true">${icon('Account')}</div><span class="eyebrow">THE MAISON, CLOSER TO YOU</span><h3>${register?'Already have an account?':'New to My Hermès?'}</h3><p>${register?'Return to your personal space and continue exploring.':'Create your personal space to save your favorite objects, explore your orders and discover boutique services.'}</p><button onclick="go('${register?'Login':'Signup'}')">${register?'Sign in':'Create an account'}</button><p class="note">Profiles are temporary, fictional, and reset when this page reloads.</p></aside></div><button class="back auth-back" onclick="go('Home')">← Continue exploring as a guest</button>`}
-function openMenu(){$('menu-links').innerHTML=['Home','Explore','Stories','Services','Account','Bag'].map(p=>`<button class="line" onclick="$('menu').close();go('${p}')">${p==='Bag'?'Shopping bag':p} <span>›</span></button>`).join('');$('menu').showModal()}function choose(c){category=c;filter='';go('Explore')}function view(i){selected=i;go('Product')}function add(i){bag.set(i,(bag.get(i)||0)+1);go('Bag');msg('Object added to your demo bag.')}function remove(i){if(bag.get(i)>1)bag.set(i,bag.get(i)-1);else bag.delete(i);render()}function artwork(i){return `<div class="art"><img src="./assets/product-${i}.webp?v=20" alt="${items[i][2]}" width="309" height="${i===0||i>=4?309:351}"></div>`}function categories(){return `<div class="category-row" aria-label="Collections">${['All','Silk','Leather','Fragrance','Home'].map(c=>`<button class="${category===c?'active':''}" aria-pressed="${category===c}" onclick="choose('${c}')">${c==='All'?'All collections':c}</button>`).join('')}</div>`}function msg(t){notice=t;render()}function toggle(i){saved.has(i)?saved.delete(i):saved.add(i);render()}function cards(list){return '<div class="grid">'+list.map(i=>`<article class="tile"><button class="product-open" onclick="view(${i})" aria-label="View ${items[i][0]}">${artwork(i)}<h3>${items[i][0]}</h3><span class="note">${money(prices[i])} · Sample price</span></button><button class="heart ${saved.has(i)?'saved':''}" aria-label="${saved.has(i)?'Remove from':'Add to'} wishlist: ${items[i][0]}" aria-pressed="${saved.has(i)}" onclick="toggle(${i})">${heart.replace('stroke="currentColor"',`stroke="currentColor" fill="${saved.has(i)?'currentColor':'none'}"`)}</button></article>`).join('')+'</div>'}const historySource='https://www.hermes.com/us/en/content/235056-six-generations-of-artisans/';
+function openMenu(){$('menu-links').innerHTML=['Home','Explore','Stories','Digital Boutique','Services','Account','Bag'].map(p=>`<button class="line" onclick="$('menu').close();go('${p}')">${p==='Bag'?'Shopping bag':p} <span>›</span></button>`).join('');$('menu').showModal()}function choose(c){category=c;filter='';go('Explore')}function view(i){selected=i;go('Product')}function add(i){bag.set(i,(bag.get(i)||0)+1);go('Bag');msg('Object added to your demo bag.')}function remove(i){if(bag.get(i)>1)bag.set(i,bag.get(i)-1);else bag.delete(i);render()}function artwork(i){return `<div class="art"><img src="./assets/product-${i}.webp?v=20" alt="${items[i][2]}" width="309" height="${i===0||i>=4?309:351}"></div>`}function categories(){return `<div class="category-row" aria-label="Collections">${['All','Silk','Leather','Fragrance','Home'].map(c=>`<button class="${category===c?'active':''}" aria-pressed="${category===c}" onclick="choose('${c}')">${c==='All'?'All collections':c}</button>`).join('')}</div>`}function msg(t){notice=t;render()}function toggle(i){saved.has(i)?saved.delete(i):saved.add(i);render()}function cards(list){return '<div class="grid">'+list.map(i=>`<article class="tile"><button class="product-open" onclick="view(${i})" aria-label="View ${items[i][0]}">${artwork(i)}<h3>${items[i][0]}</h3><span class="note">${money(prices[i])} · Sample price</span></button><button class="heart ${saved.has(i)?'saved':''}" aria-label="${saved.has(i)?'Remove from':'Add to'} wishlist: ${items[i][0]}" aria-pressed="${saved.has(i)}" onclick="toggle(${i})">${heart.replace('stroke="currentColor"',`stroke="currentColor" fill="${saved.has(i)?'currentColor':'none'}"`)}</button></article>`).join('')+'</div>'}const historySource='https://www.hermes.com/us/en/content/235056-six-generations-of-artisans/';
 const financeSource='https://finance.hermes.com/en/strategy/';
 const repairSource='https://www.hermes.com/us/en/content/278343-maintenance-repair/';
 function historyStory(){return `<div class="story-heading"><span class="tag">THE WORLD OF HERMÈS · HERITAGE</span><h2>From a Parisian workshop to a world of craftsmanship</h2><p>Discover the origins of the Maison and the spirit that connects its past to its future.</p><span class="story-meta">HERITAGE JOURNAL · 3 MIN READ</span></div><div class="history-cover"><div class="history-year">1837<span>PARIS</span></div><div class="history-art" aria-hidden="true"><svg viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-width="2"><path d="M38 153h224M59 153V65l91-42 91 42v88M48 68l102-49 102 49M78 80h144M91 153v-46q0-16 17-16t17 16v46M175 153v-46q0-16 17-16t17 16v46M138 153v-47h24v47M139 55h22v17h-22z"/><path d="M55 160h190M66 168h168" opacity=".5"/></svg></div></div><article class="story-body"><p class="story-lead">Before Hermès became known for its silk, leather and fashion, its story began with the horse. In 1837, Thierry Hermès established a workshop in Paris, making harnesses for horse-drawn travel. Precision and durability mattered as much as elegance. His work earned recognition at the 1867 Universal Exhibition.</p><h3>A new address, a new chapter</h3><p>In 1880, his son Charles-Émile relocated the business to 24 rue du Faubourg Saint-Honoré, where clients could commission saddles and harnesses. The address became a lasting symbol of the Maison.</p><h3>Adapting to a changing world</h3><p>As motor vehicles transformed everyday travel, Émile Hermès broadened the House's creations. In 1922, he secured exclusive rights to develop a fastener now familiar as the zipper. New categories followed, including clothing and jewelry. The first silk scarf appeared in 1937, bringing another form of artistic expression to the Maison.</p><h3>Milestones through time</h3><div class="story-timeline">${[['1837','Thierry Hermès establishes his Paris workshop.'],['1867','International recognition for his craft.'],['1880','The move to Faubourg Saint-Honoré.'],['1922','A new chapter in practical innovation.'],['1937','The first Hermès silk scarf.']].map(([year,detail])=>`<div><strong>${year}</strong><span>${detail}</span></div>`).join('')}</div><h3>Heritage for the next generation</h3><p>The intersection of creativity and skilled making remains central to the House. Hermès describes its strategy in terms of creation, craftsmanship and selective distribution. Its emphasis on objects that can endure and be repaired offers a link between generations.</p><p>For this digital boutique concept, that history is an invitation to explore more than products: to understand the people, ideas and techniques behind them.</p><div class="story-sources"><span class="eyebrow">Further reading · official sources</span><a href="${historySource}" target="_blank" rel="noopener noreferrer">Six generations of artisans ↗</a><a href="${financeSource}" target="_blank" rel="noopener noreferrer">The Hermès strategy ↗</a></div><div class="story-end"><span class="eyebrow">CONTINUE THE JOURNEY</span><h3>Every object has a story.</h3><button class="primary" onclick="go('Articles')">View more articles</button></div></article>`}
@@ -175,7 +175,163 @@ function sendChat(text){
   refresh();
  },Math.min(1550,550+reply.length*5));
 }
-function render(){let c='';if(page==='Home')c=`<div class="visit">
+// Madison Avenue guided visit. Equirectangular reconstructions are separate from source photos.
+let stopMadison=()=>{};
+const madisonRooms=[
+ ['Entrance','The brick façades and street entrance on Madison Avenue'],
+ ['Silk gallery','A curved staircase beside a gallery of silk scarves'],
+ ['The salon','Blush seating beneath a wide arch and a round mirror'],
+ ['Upper gallery','A mosaic floor between curved showcases and a staircase']
+];
+function madisonPage(){
+ return `<section class="maison" id="maison" aria-label="Digital Boutique">
+ <div class="m-title"><div><span>NEW YORK · DIGITAL BOUTIQUE</span><h1>Maison Madison</h1></div>
+ <button data-tour="toggle" hidden>Original photo</button></div>
+ <div id="m-stage" tabindex="0" aria-label="Boutique viewer" aria-describedby="m-tip">
+ <div id="m-view"><canvas hidden></canvas><img id="m-photo" draggable="false" alt=""></div>
+ <div class="m-label" aria-live="polite"></div>
+ <button data-tour="expand" aria-label="Expand tour"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ <button data-tour="enter">Enter boutique <span>→</span></button>
+ <div id="m-tools"><button data-tour="less" aria-label="Zoom out">−</button><button data-tour="reset">Reset</button><button data-tour="more" aria-label="Zoom in">+</button></div>
+ <button data-tour="prev" aria-label="Previous stop">‹</button><button data-tour="next" aria-label="Next stop">›</button>
+ </div>
+ <div id="m-tip"></div>
+ <div class="m-stops">${madisonRooms.map(([name],i)=>`<button data-tour="${i}"><img src="./assets/madison-${i}.webp" alt=""><span>${name}</span></button>`).join('')}</div>
+ <p class="m-info">The 360° views are AI interpretations of the photographs, not a recorded walkthrough or an exact floor plan.</p>
+ </section>`
+}
+function sphereRenderer(canvas){
+ const gl=canvas.getContext('webgl',{antialias:false,alpha:false});
+ if(!gl)throw Error('Use cylindrical viewer');
+ const program=gl.createProgram();
+ function shader(type,source){
+  const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+  gl.attachShader(program,sh);gl.deleteShader(sh);
+ }
+ shader(gl.VERTEX_SHADER,'attribute vec2 p; varying highp vec2 uv; void main(){uv=p; gl_Position=vec4(p,0.,1.);}');
+ shader(gl.FRAGMENT_SHADER,`precision highp float;
+ varying highp vec2 uv;
+ uniform sampler2D photo;
+ uniform vec4 view;
+ void main(){
+  vec3 ray=normalize(vec3(uv.x*view.x,uv.y*view.y,1.));
+  float c=cos(view.w),s=sin(view.w);
+  vec3 r=vec3(ray.x,ray.y*c+ray.z*s,ray.z*c-ray.y*s);
+  float u=fract(.5+(atan(r.x,r.z)+view.z)/6.2831853);
+  float v=.5-asin(clamp(r.y,-1.,1.))/3.14159265;
+  gl_FragColor=texture2D(photo,vec2(u,v));
+ }`);
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Link failed');
+ gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const p=gl.getAttribLocation(program,'p'),v=gl.getUniformLocation(program,'view');
+ gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,2,gl.FLOAT,false,0,0);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ return {load(img){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img)},
+ draw(w,h,yaw,pitch,zoom){
+  const scale=Math.min(devicePixelRatio||1,1.6,1800/Math.max(w,h));
+  const W=Math.round(w*scale),H=Math.round(h*scale);
+  if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
+  gl.viewport(0,0,W,H);
+  const f=.76/zoom*Math.min(1,1.95*h/w);
+  gl.uniform4f(v,f*w/h,f,yaw,pitch);gl.drawArrays(gl.TRIANGLES,0,3)
+ },dispose(){gl.getExtension('WEBGL_lose_context')?.loseContext()}};
+}
+function startMadison(){
+ const root=$('maison'),stage=$('m-stage'),surface=$('m-view'),photo=$('m-photo'),canvas=root.querySelector('canvas');
+ const button=k=>root.querySelector('[data-tour="'+k+'"]'),tip=$('m-tip');
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ let index=0,flat=true,yaw=0,pitch=0,zoom=1,engine,frame=0,version=0,ready=false,expanded=false;
+ const fingers=new Map();
+ function draw(){
+  frame=0;if(flat||!ready)return;
+  const w=surface.clientWidth,h=surface.clientHeight;if(!w||!h)return;
+  if(engine)engine.draw(w,h,yaw,pitch,zoom);
+  else{
+   const size=Math.max(1.8*h,1.1*w)*zoom;
+   surface.style.backgroundSize=2*size+'px '+size+'px';
+   surface.style.backgroundPosition=(w/2-size-yaw*size/Math.PI)+'px '+clamp((h-size)/2+pitch*size/Math.PI,h-size,0)+'px';
+  }
+ }
+ function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+ function adjust(x,y,z){yaw=(yaw+x)%(2*Math.PI);pitch=clamp(pitch+y,-1.4,1.4);zoom=clamp(zoom*z,.72,2.4);queue()}
+ function reset(){yaw=0;pitch=index?-.065:.125;zoom=1;queue()}
+ function show(i,original=false){
+  const current=++version;fingers.clear();index=(i+4)%4;flat=original;ready=false;reset();
+  const [name,alt]=madisonRooms[index];
+  photo.src='./assets/madison-'+index+'.webp';photo.alt=alt;photo.hidden=false;canvas.hidden=true;
+  surface.style.backgroundImage='none';surface.classList.toggle('look',!flat);
+  button('enter').hidden=!!index||!flat;button('toggle').hidden=false;
+  button('toggle').textContent=flat?'View 360°':'Original photo';
+  $('m-tools').hidden=flat;
+  root.querySelector('.m-label').textContent=name+' · '+(flat?'Photograph':'AI 360°');
+  madisonRooms.forEach((_,j)=>button(j).setAttribute('aria-pressed',String(j===index)));
+  tip.textContent=!index&&flat?'Enter the boutique or select a room below.':flat?'Original photograph · Select View 360° to look around.':'Opening the room…';
+  if(flat)return;
+  const panorama=new Image();
+  panorama.onload=()=>{
+   if(current!==version)return;
+   try{if(engine===undefined)engine=sphereRenderer(canvas);if(engine)engine.load(panorama)}catch(e){engine?.dispose();engine=null}
+   if(engine)canvas.hidden=false;
+   else surface.style.backgroundImage='url("'+panorama.src+'")';
+   photo.hidden=true;ready=true;draw();
+   tip.textContent='Drag to look around · Pinch or use + and − to zoom';
+  };
+  panorama.onerror=()=>{if(current===version){show(index,true);tip.textContent='Panorama unavailable. Select View 360° to retry.'}};
+  panorama.src='./assets/room-'+index+'.webp';
+ }
+ function expand(){
+  expanded=!expanded;root.classList.toggle('immersive',expanded);document.body.classList.toggle('maison-open',expanded);
+  const b=button('expand');b.setAttribute('aria-label',expanded?'Close expanded view':'Expand tour');
+  b.innerHTML=expanded?'×':expandIcon;queue();b.focus({preventScroll:true})
+ }
+ const expandIcon=button('expand').innerHTML;
+ root.onclick=e=>{
+  const b=e.target.closest('[data-tour]');if(!b)return;
+  const k=b.dataset.tour;
+  if(k==='expand')expand();
+  else if(k==='reset')reset();
+  else if(k==='more'||k==='less')adjust(0,0,k==='more'?1.2:1/1.2);
+  else if(k==='toggle')show(index,!flat);
+  else {show(k==='prev'?index-1:k==='next'||k==='enter'?index+1:Number(k));stage.focus({preventScroll:true})}
+ };
+ function key(e){
+  if(e.key==='Escape'&&expanded){expand();return}
+  if(expanded&&e.key==='Tab'){
+   const list=[...root.querySelectorAll('button,[tabindex]')].filter(b=>b.getClientRects().length);
+   if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list.at(-1).focus()}
+   else if(!e.shiftKey&&document.activeElement===list.at(-1)){e.preventDefault();list[0].focus()}
+  }
+  if(!root.contains(document.activeElement)||flat)return;
+  const move={ArrowLeft:[-.17,0,1],ArrowRight:[.17,0,1],ArrowUp:[0,.14,1],ArrowDown:[0,-.14,1],'+':[0,0,1.2],'-':[0,0,1/1.2]}[e.key];
+  if(Array.isArray(move)){e.preventDefault();adjust(...move)}
+ }
+ surface.onpointerdown=e=>{
+  if(flat||e.button!==0)return;
+  surface.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY]);stage.focus({preventScroll:true})
+ };
+ surface.onpointermove=e=>{
+  const prev=fingers.get(e.pointerId);if(!prev)return;
+  const x=e.clientX,y=e.clientY;fingers.set(e.pointerId,[x,y]);
+  if(fingers.size===1){
+   const k=1.5/Math.max(surface.clientHeight,surface.clientWidth/1.95)/zoom;
+   adjust((prev[0]-x)*k,(y-prev[1])*k,1)
+  }else if(fingers.size===2){
+   const [u,v]=[...fingers].find(([id])=>id!==e.pointerId)[1];
+   adjust(0,0,Math.hypot(x-u,y-v)/Math.max(1,Math.hypot(prev[0]-u,prev[1]-v)))
+  }
+ };
+ surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=e=>fingers.delete(e.pointerId);
+ canvas.onwebglcontextlost=e=>{e.preventDefault();engine=null;if(root.isConnected&&!flat)show(index)};
+ const observer=new ResizeObserver(queue);observer.observe(surface);
+ document.addEventListener('keydown',key);
+ stopMadison=()=>{version++;canvas.onwebglcontextlost=null;observer.disconnect();cancelAnimationFrame(frame);engine?.dispose();document.removeEventListener('keydown',key);document.body.classList.remove('maison-open');stopMadison=()=>{}};
+ show(0,true)
+}
+function render(){stopMadison();let c='';if(page==='Home')c=`<div class="visit">
 <div class="visit-entry">
 <img src="./assets/visit-0.webp" alt="The illuminated Hermès storefront with orange window displays" width="582" height="343">
 <div><h2>Inside the boutique</h2><button class="text-link" onclick="choose('All')">Explore all collections</button></div>
@@ -189,4 +345,4 @@ function render(){let c='';if(page==='Home')c=`<div class="visit">
 <div class="service-gallery">
   <button type="button" onclick="go('Appointment')"><img src="./assets/boutique.webp" alt=""><span>Request a boutique appointment</span></button>
   <button type="button" onclick="go('Care')"><img src="./assets/repair.webp" alt=""><span>Care and repair</span></button>
-</div>`;if(page==='Login'||page==='Signup')c=authPage(page==='Signup');if(page==='Recovery')c=`<div class="auth-heading"><span class="tag">MY HERMÈS · DEMO</span><h2>Reset your password</h2><p>This prototype does not send password reset emails. Use the sample password <strong>${demoPassword}</strong> to sign in, or create a temporary demo account.</p><button class="primary" onclick="go('Login')">Back to sign in</button></div>`;if(page==='Account'&&session)c=`<div class="account-welcome"><span class="tag">YOUR PERSONAL SPACE</span><h2>Welcome, ${escapeHTML(session.first)}</h2><p>${escapeHTML(session.email)} · Demonstration account</p></div><div class="account-links"><button class="line" onclick="go('Wishlist')">My wishlist (${saved.size}) →</button><button class="line" onclick="go('Orders')">My orders & returns →</button><button class="line" onclick="go('Preferences')">My preferences →</button><button class="line" onclick="go('Services')">Boutique services →</button><button class="line" onclick="signOut()">Sign out →</button></div><button class="reset" onclick="resetDemo()">Reset demo</button>`;if(page==='Wishlist')c=`<h2>My wishlist</h2>${saved.size?cards([...saved]):'<p>Save an object from the boutique to begin.</p>'}<button class="line" onclick="go('Explore')">Explore collections</button>`;if(page==='Orders')c=`<h2>Orders & returns</h2><div class="panel"><span class="tag">SAMPLE ORDER · H-1024</span><h3>Silk scarf</h3><p>Status: ${order}</p><button onclick="order='Return requested';msg('Demo return request recorded.')" ${order!=='Delivered'?'disabled':''}>Request a return</button></div>`;if(page==='Appointment')c=appointmentPage();if(page==='Care')c=carePage();if(page==='Specialist')c=chatPage();if(page==='Preferences')c=`<h2>My preferences</h2><label><input style="width:auto" type="checkbox"> Collection updates</label><br><label><input style="width:auto" type="checkbox"> Editorial stories</label><button class="primary" onclick="msg('Demo preferences saved for this interaction.')">Save preferences</button>`;if(page==='Product')c=`<button class="back" onclick="go('Explore')">← Back to collections</button><div class="detail">${artwork(selected)}<div><span class="tag">${items[selected][1]} · Concept object</span><h2>${items[selected][0]}</h2><p class="price">${money(prices[selected])}</p><p>Discover an illustrative object inspired by the Maison’s attention to material, color and detail. Sample product and price only.</p><button class="primary" onclick="add(${selected})">Add to bag</button><button class="line" onclick="toggle(${selected})">${saved.has(selected)?'Remove from wishlist':'Save to wishlist'} <span>${saved.has(selected)?'♥':'♡'}</span></button><p class="note">This is a demonstration. No purchase or payment is possible.</p></div></div>`;if(page==='Bag')c=`<h2>Shopping bag</h2>${bag.size?[...bag].map(([i,q])=>`<div class="bag-row">${artwork(i)}<div><h3>${items[i][0]}</h3><span class="note">${money(prices[i])} · Quantity ${q}</span></div><button onclick="remove(${i})">Remove one</button></div>`).join('')+`<div class="panel"><h3>Estimated total ${money([...bag].reduce((n,[i,q])=>n+prices[i]*q,0))}</h3><p class="note">Sample prices only. No payment or checkout is available.</p></div>`:'<p>Your bag is empty.</p>'}<button class="primary" onclick="choose('All')">Continue exploring</button>`;$('bag-count').textContent=[...bag.values()].reduce((a,b)=>a+b,0);$('bag-count').hidden=!bag.size;$('content').className=page==='Home'?'home':'';if(page!=='Home')c=`<div class="screen ${['Services','Explore','Wishlist','Product','Stories','Articles','SilkStory','CraftStory','CareStory','Login','Signup'].includes(page)?'wide':''}">${c}</div>`;$('content').innerHTML=c+(notice?`<div class="toast" role="status">${notice}</div>`:'')+'<p class="note disclaimer">Unofficial internship concept. Illustrative products and simulated services; no live Hermès systems or transactions.</p>';if(page==='Home')initCampaign();$('nav').innerHTML=['Home','Explore','Stories','Services','Account'].map((p,i)=>`<button class="${(page===p||p==='Stories'&&['Articles','SilkStory','CraftStory','CareStory'].includes(page)||p==='Account'&&['Wishlist','Orders','Preferences','Login','Signup','Recovery'].includes(page)||p==='Services'&&['Appointment','Care','Specialist'].includes(page))?'active':''}" ${page===p?'aria-current="page"':''} onclick="go('${p}')">${icon(p)}<span>${p}</span></button>`).join('')}function resetDemo(){appointmentBoutique='Madison Avenue, New York';appointmentDate='';chosenSlot=-1;bookings=[];careCategory='Leather';conversation=[];session=null;profiles=new Map([['guest@example.com',{first:'Camille',last:'Demo',email:'guest@example.com'}]]);accountDestination='Account';saved.clear();bag.clear();category='All';filter='';order='Delivered';go('Home')}function results(){let list=items.map((_,i)=>i).filter(i=>(category==='All'||items[i][1]===category)&&items[i].join(' ').toLowerCase().includes(filter.toLowerCase()));return list.length?'<p class="collection-count" role="status">'+list.length+(list.length===1?' object':' objects')+'</p>'+cards(list):'<p>No matching objects.</p>'}routeFromURL();
+</div>`;if(page==='Login'||page==='Signup')c=authPage(page==='Signup');if(page==='Recovery')c=`<div class="auth-heading"><span class="tag">MY HERMÈS · DEMO</span><h2>Reset your password</h2><p>This prototype does not send password reset emails. Use the sample password <strong>${demoPassword}</strong> to sign in, or create a temporary demo account.</p><button class="primary" onclick="go('Login')">Back to sign in</button></div>`;if(page==='Account'&&session)c=`<div class="account-welcome"><span class="tag">YOUR PERSONAL SPACE</span><h2>Welcome, ${escapeHTML(session.first)}</h2><p>${escapeHTML(session.email)} · Demonstration account</p></div><div class="account-links"><button class="line" onclick="go('Wishlist')">My wishlist (${saved.size}) →</button><button class="line" onclick="go('Orders')">My orders & returns →</button><button class="line" onclick="go('Preferences')">My preferences →</button><button class="line" onclick="go('Services')">Boutique services →</button><button class="line" onclick="signOut()">Sign out →</button></div><button class="reset" onclick="resetDemo()">Reset demo</button>`;if(page==='Wishlist')c=`<h2>My wishlist</h2>${saved.size?cards([...saved]):'<p>Save an object from the boutique to begin.</p>'}<button class="line" onclick="go('Explore')">Explore collections</button>`;if(page==='Orders')c=`<h2>Orders & returns</h2><div class="panel"><span class="tag">SAMPLE ORDER · H-1024</span><h3>Silk scarf</h3><p>Status: ${order}</p><button onclick="order='Return requested';msg('Demo return request recorded.')" ${order!=='Delivered'?'disabled':''}>Request a return</button></div>`;if(page==='Appointment')c=appointmentPage();if(page==='Care')c=carePage();if(page==='Specialist')c=chatPage();if(page==='Preferences')c=`<h2>My preferences</h2><label><input style="width:auto" type="checkbox"> Collection updates</label><br><label><input style="width:auto" type="checkbox"> Editorial stories</label><button class="primary" onclick="msg('Demo preferences saved for this interaction.')">Save preferences</button>`;if(page==='Product')c=`<button class="back" onclick="go('Explore')">← Back to collections</button><div class="detail">${artwork(selected)}<div><span class="tag">${items[selected][1]} · Concept object</span><h2>${items[selected][0]}</h2><p class="price">${money(prices[selected])}</p><p>Discover an illustrative object inspired by the Maison’s attention to material, color and detail. Sample product and price only.</p><button class="primary" onclick="add(${selected})">Add to bag</button><button class="line" onclick="toggle(${selected})">${saved.has(selected)?'Remove from wishlist':'Save to wishlist'} <span>${saved.has(selected)?'♥':'♡'}</span></button><p class="note">This is a demonstration. No purchase or payment is possible.</p></div></div>`;if(page==='Bag')c=`<h2>Shopping bag</h2>${bag.size?[...bag].map(([i,q])=>`<div class="bag-row">${artwork(i)}<div><h3>${items[i][0]}</h3><span class="note">${money(prices[i])} · Quantity ${q}</span></div><button onclick="remove(${i})">Remove one</button></div>`).join('')+`<div class="panel"><h3>Estimated total ${money([...bag].reduce((n,[i,q])=>n+prices[i]*q,0))}</h3><p class="note">Sample prices only. No payment or checkout is available.</p></div>`:'<p>Your bag is empty.</p>'}<button class="primary" onclick="choose('All')">Continue exploring</button>`;$('bag-count').textContent=[...bag.values()].reduce((a,b)=>a+b,0);$('bag-count').hidden=!bag.size;$('content').className=page==='Home'?'home':'';if(page==='Digital Boutique')c=madisonPage();else if(page!=='Home')c=`<div class="screen ${['Services','Explore','Wishlist','Product','Stories','Articles','SilkStory','CraftStory','CareStory','Login','Signup'].includes(page)?'wide':''}">${c}</div>`;$('content').innerHTML=c+(notice?`<div class="toast" role="status">${notice}</div>`:'')+'<p class="note disclaimer">Unofficial internship concept. Illustrative products and simulated services; no live Hermès systems or transactions.</p>';if(page==='Home')initCampaign();if(page==='Digital Boutique')startMadison();$('nav').innerHTML=['Home','Explore','Stories','Digital Boutique','Services','Account'].map((p,i)=>`<button class="${(page===p||p==='Stories'&&['Articles','SilkStory','CraftStory','CareStory'].includes(page)||p==='Account'&&['Wishlist','Orders','Preferences','Login','Signup','Recovery'].includes(page)||p==='Services'&&['Appointment','Care','Specialist'].includes(page))?'active':''}" ${page===p?'aria-current="page"':''} onclick="go('${p}')">${icon(p)}<span>${p}</span></button>`).join('')}function resetDemo(){appointmentBoutique='Madison Avenue, New York';appointmentDate='';chosenSlot=-1;bookings=[];careCategory='Leather';conversation=[];session=null;profiles=new Map([['guest@example.com',{first:'Camille',last:'Demo',email:'guest@example.com'}]]);accountDestination='Account';saved.clear();bag.clear();category='All';filter='';order='Delivered';go('Home')}function results(){let list=items.map((_,i)=>i).filter(i=>(category==='All'||items[i][1]===category)&&items[i].join(' ').toLowerCase().includes(filter.toLowerCase()));return list.length?'<p class="collection-count" role="status">'+list.length+(list.length===1?' object':' objects')+'</p>'+cards(list):'<p>No matching objects.</p>'}routeFromURL();
