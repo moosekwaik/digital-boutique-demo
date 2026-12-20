@@ -157,3 +157,37 @@ body.maison-open{overflow:hidden}
  #m-view canvas:not([hidden]){animation:roomReveal .4s ease-out}
  @keyframes roomReveal{from{opacity:.35;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 }
+
+/* Boutique appointments and repair journal */
+.svc-book,.repair-sheet,.svc-ready{margin:20px 0;padding:clamp(17px,3vw,30px);border:1px solid var(--line);background:#fffdf9;text-align:left}
+.svc-kicker{font:500 11px/1.45 var(--sans);letter-spacing:.11em;text-transform:uppercase;color:var(--orange)}
+.svc-book h3,.repair-head h3,.svc-ready h3{font:500 clamp(25px,4vw,31px)/1.13 var(--serif);margin:7px 0;text-align:left}
+.svc-ready,.svc-notice{background:#f6ebdd;border:0;border-left:3px solid var(--orange)}
+.svc-notice{margin:14px 0;padding:14px 18px}
+.svc-actions{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:10px}
+.svc-actions button,.svc-advance{border:0;background:transparent;text-decoration:underline;text-underline-offset:5px;padding:8px 2px;font:15px var(--sans);color:var(--orange)}
+.svc-actions button:hover:not(:disabled),.svc-advance:hover:not(:disabled){background:transparent;color:var(--ink)}
+.repair-head{display:flex;gap:18px;align-items:center;margin-bottom:20px}
+.repair-head img{width:clamp(70px,21vw,110px);aspect-ratio:1;object-fit:contain;background:#f5f3ef}
+.repair-current{background:#f3eee7;padding:18px 20px;border-top:2px solid #b25925}
+.repair-current.ready{background:#edf2eb;border-color:#486749}
+.repair-current strong{font:italic 600 26px/1.1 var(--serif)}
+.repair-current p{margin:7px 0 14px}
+.repair-current dl{border-top:1px solid #0002;padding-top:14px;margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 18px}
+.repair-current dt{color:var(--muted)}
+.repair-current dd{margin:0}
+.repair-sheet summary{cursor:pointer;padding:19px 0 12px;font-size:17px}
+.repair-path{list-style:none;margin:8px 0 0;padding:0}
+.repair-path li{display:flex;gap:15px;position:relative;min-height:47px;padding-bottom:16px;color:var(--muted)}
+.repair-path li:not(:last-child):before{content:"";position:absolute;left:13px;width:1px;top:26px;bottom:0;background:#ccc3b8}
+.repair-path li.complete:before{background:var(--orange)}
+.repair-path li>span{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font:13px var(--sans)}
+.repair-path small{display:block;font-size:14px;color:var(--muted)}
+.repair-path .complete{color:var(--ink)}
+.repair-path .complete>span{border-color:var(--orange);color:var(--orange)}
+.repair-path .current{color:var(--orange);font-weight:600}
+.repair-path .current>span{background:var(--orange);color:white;border-color:transparent}
+.repair-sheet .svc-book{padding:14px;border:0;border-bottom:1px solid var(--line);margin:0}
+.svc-advance{max-width:100%;text-align:left}
+.account-links .slot-status{margin-left:auto;text-align:center}
+@media(max-width:520px){.account-links .line{gap:7px}.svc-actions button{font-size:14px}.repair-current{padding:15px}.repair-current dl{gap:6px 10px}.repair-head{gap:12px}.panel input[type=date]{min-width:0;max-width:100%;appearance:none;min-height:48px}}
